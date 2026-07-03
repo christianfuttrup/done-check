@@ -1,0 +1,7 @@
+# The bundled action output is generated. Treat it as binary so line endings are
+# never rewritten (Windows local build vs Linux CI), and hide it from language
+# stats. This keeps the "Check dist" drift check stable.
+dist/** binary linguist-generated
+
+# Normalise everything else to LF in the repo.
+* text=auto eol=lf
