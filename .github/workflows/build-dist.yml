@@ -42,12 +42,12 @@ jobs:
 
       - name: Commit updated dist if it changed
         run: |
-          if [ -z "$(git status --porcelain -- dist/index.js)" ]; then
+          git add dist/
+          if git diff --cached --quiet -- dist/; then
             echo "dist is already up to date. Nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/
           git commit -m "chore: rebuild dist [skip ci]"
           git push

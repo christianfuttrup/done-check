@@ -1,7 +1,7 @@
-# The bundled action output is generated. Treat it as binary so line endings are
-# never rewritten (Windows local build vs Linux CI), and hide it from language
-# stats. This keeps the "Check dist" drift check stable.
-dist/** binary linguist-generated
-
-# Normalise everything else to LF in the repo.
+# Normalise all text files to LF, in the repo and on checkout. The eol=lf here
+# overrides core.autocrlf on Windows, so the locally built bundle uses the same
+# line endings as CI's Linux build and dist/ stays stable.
 * text=auto eol=lf
+
+# The bundled action output is generated; keep it out of language stats.
+dist/** linguist-generated
