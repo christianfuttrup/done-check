@@ -1,0 +1,53 @@
+name: Build dist
+
+# Automatically rebuilds the bundle whenever src/ or the build config changes,
+# and commits the updated dist/ back to the branch. You never rebuild by hand.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-dist-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Rebuild dist
+        run: npm run build
+
+      - name: Commit updated dist if it changed
+        run: |
+          if [ -z "$(git status --porcelain -- dist/index.js)" ]; then
+            echo "dist is already up to date. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          git commit -m "chore: rebuild dist [skip ci]"
+          git push
