@@ -1,0 +1,7 @@
+# DoneCheck configuration. All keys are optional; defaults shown below.
+model: claude-sonnet-4-6
+run_on: [opened, ready_for_review, synchronize]
+dod_source: auto
+max_diff_kb: 200
+infer_when_missing: true
+strict_mode: false

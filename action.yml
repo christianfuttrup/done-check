@@ -1,0 +1,21 @@
+name: "DoneCheck"
+description: "Checks a pull request's code against the linked issue's Definition of Done and posts a live 'what's left' comment."
+author: "Christian"
+branding:
+    icon: "check-circle"
+    color: "green"
+inputs:
+    anthropic_api_key:
+        description: "Anthropic API key used to run the Definition-of-Done checks."
+        required: true
+    github_token:
+        description: "Token used to read the PR/issue and post comments. Defaults to the workflow token."
+        required: false
+        default: ${{ github.token }}
+    config_path:
+        description: "Path to the DoneCheck config file, relative to the repo root."
+        required: false
+        default: ".github/donecheck.yml"
+runs:
+    using: "node20"
+    main: "dist/index.js"
